@@ -1,0 +1,1446 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Nm}{\operatorname{Norm}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\one}{\mathbf 1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\title{The longest strict chain of primitive norm-degree spectra in split polynomial orders}
+\author{Pengcheng Chen}\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider the polynomial order defined by
+$1+\prod_{i=1}^d(X-a_i(S))$, where the centers are distinct complex
+polynomials and at least one difference is nonconstant.
+After a polynomial substitution $S=P(T)$ of degree at least two,
+we exclude elements of the original order and require coprime
+power-basis coordinates. We compare the resulting sets of norm
+degrees. Starting with the binary layer, how
+many times can the spectrum increase as we allow successive powers
+of the generator? For fixed $d\ge3$ the maximum number of strict
+inclusions is $\lceil d/3\rceil-1$, except in degree six where it
+is two. If this maximum is $k$, the powers through exponent $k+1$
+always give the full spectrum, and this bound is sharp.
+In every degree, centers in
+$\mathbb Z[S]$ and $P=T^3$ realize all the increases consecutively.
+The upper bound combines interpolation, simultaneous firing of
+bounded sets and an exhaustive finite verification included in the
+source. The lower bounds use integer evaluation determinants and,
+in degree six, the equality cases of a cut bound.
+\end{abstract}
+\noindent{\small \textit{2020 Mathematics Subject Classification.}
+Primary 11D57. Secondary 11R58.\\
+\textit{Keywords.} Norm forms, polynomial substitution, power bases,
+function fields, chip-firing.}
+
+\section{The extremal problem}
+A binary form records what two coordinates can achieve. In a
+polynomial order, adjoining the next power of the generator can
+fill a gap among the attainable norm degrees. The order of
+appearance need not follow the size of the degree. In a sextic
+example below, degree $25$ first occurs with three coordinates,
+whereas degree $21$ needs four. We ask how often a new power can
+make a difference along a single chain.
+
+Fix $d\ge3$, distinct $a_i\in\C[S]$ with at least one nonconstant
+difference, and $P\in\C[T]$ of degree $m\ge2$. Set
+\[
+ f(S,X)=1+\prod_{i=1}^d(X-a_i),\quad
+ S=P(T),\quad f(S,\beta)=0,\quad
+ A_0=\C[S,\beta],\quad A=\C[T,\beta].
+\]
+We work in these orders throughout. An element of $A$ is
+\emph{primitive} if its $d$ polynomial coordinates in the power
+basis have gcd one, and \emph{new} if it is outside $A_0$.
+For $1\le r\le d-1$ define
+\[
+ L_r=\calN_{r+1}=
+ \left\{\deg_T\Nm_{\C(T,\beta)/\C(T)}u:
+ u=\sum_{i=0}^r p_i(T)\beta^i,\ p_i\in\C[T],\
+ u\text{ primitive and new}\right\}.
+\]
+Thus $r$ is the maximum allowed exponent, and $r+1$ counts
+coordinates. For instance, the binary layer comes from the
+norm $\prod_i(X-a_i(P(T))Y)+Y^d$ of $X-\beta Y$. The centers
+and $P$ stay fixed along the chain. Write
+\[
+ s=\min\{r:L_r=L_{d-1}\},\qquad
+ j=\#\{r:1\le r<d-1,\ L_r\subsetneq L_{r+1}\}.
+\]
+Then $j\le s-1$, since equality with the full spectrum persists
+at every higher power. An equality between two intermediate
+layers alone would not justify this conclusion.
+
+\begin{theorem}\label{main}
+Let
+\[
+ R=\lceil d/3\rceil,\qquad
+ R_*=R+\begin{cases}1& d=6,\\0& d\ne6.\end{cases}
+\]
+For every configuration, $L_{R_*}=L_{d-1}$. Taking the maxima
+over all admissible centers and all substitutions for fixed $d$,
+\[
+ \max s=R_*,\qquad \max j=R_*-1.
+\]
+Both maxima occur together. For each $d$ there are centers in $\Z[S]$
+for which $P=T^3$ gives
+\[
+ L_r\subsetneq L_{r+1}\qquad (1\le r<R_*).
+\]
+Thus the largest possible number of coordinates in the first full
+layer is $R_*+1$.
+\end{theorem}
+
+The comparison is by norm degree. It need not preserve the norm
+polynomial or the unit orbit of a particular representative. In
+degree three the chain has no strict steps. In degrees four and
+five it has at most one. In degree six the one-moving-center
+construction \eqref{integral} gives only one step under cubic
+substitution, whereas three pairs of centers give two.
+
+\paragraph{Context.}
+Binary problems with a prescribed or bounded right side include
+Ziegler's cubic problem \cite{Zi}, the quartic inequalities of
+Fuchs and Jadrijevi\'c \cite{FJ}, and the quartic family in
+\cite[Theorem 1.1]{FJP}. The latter has three constant centers
+and one moving center. Height bounds for norm forms on
+nondegenerate modules \cite[Corollary 1]{Gaal} address a different
+quantifier from equality of the spectra of two nested modules.
+The general assumptions on the centers already occur in
+\cite[Section~2]{Chen}. We use the local argument of Lemma~2.1,
+the exchange in the proof of Lemma~2.2 and the natural unit
+vectors from Proposition~2.3. We do not require a description
+of the entire unit group.
+
+For attribution we cite related project manuscripts by title,
+without assuming publication. The column and binary arguments
+appear in \cite{Columns,Binary}, and the reduction by units in
+\cite{OneVal}. The full power-basis study \cite{PB} includes a
+test for prescribed vectors, redundancy of the last coordinate,
+the spectrum with one moving center and long chains for quadratic
+substitution. Here we seek a sharp cap valid for all centers and
+all substitution degrees, with an integral construction attaining
+it. The proof uses a contribution from a positive substitution
+column in addition to the weight between firing blocks.
+
+The related question in \cite{Stab} fixes the binary layer and asks
+for the last substitution degree at which any increase can occur.
+Its sextic obstruction consists of two triples at substitution
+degree seventeen. Our extremal chain uses three pairs already at
+degree three. Neither proof requires the main result of the other.
+
+\paragraph{Structure of the proof.}
+Sections~\ref{sec:base}--\ref{sec:check} give a computer-assisted
+upper bound. Inequalities handle both unbounded ranges.
+Section~\ref{sec:check} gives the finite algorithm. Its complete
+Python implementation is embedded in this article's \LaTeX{}
+source (Appendix~\ref{code}). The two lower bounds in
+Sections~\ref{sec:cubic} and \ref{sec:six} are independent of
+the computation.
+
+
+\section{Branches, units and interpolation}\label{sec:base}
+Write $v_i$ for the highest Laurent exponent at branch $i$,
+in the parameter of the ring under discussion, with $v_i(0)=-\infty$.
+Put $w_{ii}=0$, $w_{ij}=\deg_S(a_i-a_j)$ for $i\ne j$ and
+\[
+ W=mw,\quad K_i=\sum_j W_{ij},\quad K=\min_i K_i,\quad B=\sum_i K_i.
+\]
+For a matrix $D=w$ or $W$, write $D(i,J)=\sum_{j\in J}D_{ij}$.
+The strong triangle inequality holds. Vertices at distance zero
+form classes with identical rows, called zero classes. The graph
+of positive edges is connected, so $K\ge m$.
+
+At $a_i$ set $z=1/S$ and $X=a_i+z^{K_i/m}Y$. Reduction of $f$
+at $z=0$ gives $1+cY$ with $c\ne0$. Lifting this simple root
+gives a Laurent root $\beta_i$ with
+$\deg_S(\beta_i-a_i)=-K_i/m$. The difference degrees of distinct
+roots are $w_{ij}$. Substitution gives the same statements with
+$W$ and $-K_i$ upstairs. In either polynomial ring $f$ is irreducible.
+Indeed a proper nontrivial monic factor would select a subset of
+the roots. Choose a vertex outside it incident to a positive edge
+into it. Evaluating the factor at this center gives a polynomial of
+positive degree dividing one, a contradiction. Here monic factors
+over the fraction field descend by integrality.
+
+In particular every element has a unique representative of
+$X$-degree $<d$ in the power basis, and
+\[
+ u=\sum_{j=0}^{m-1}T^j A_j,\quad A_j\in A_0,\qquad
+ b_i=v_i(u)=\max_j\{m v_i(A_j)+j\},\qquad N(u)=\sum_i b_i .
+ \tag{1}\label{col}
+\]
+Here $N$ is the degree of the norm upstairs and $N_0$ will denote
+its downstairs analogue. The column decomposition follows from
+the free basis $1,T,\ldots,T^{m-1}$ over $\C[P]$ in $\C[T]$
+by polynomial division. Indeed $P(T)^kT^j$ for $k\ge0$,
+$0\le j<m$ have pairwise distinct leading degrees covering every
+nonnegative integer. Distinct finite entries in a maximum
+have distinct residues. We call $A_j$ a positive column if $j>0$.
+
+As in the earlier binary arguments \cite{Columns,Binary}, a primitive new $u$ has at least two columns independent over
+$\C(S)$. Otherwise divide a generator of the line of coordinate
+vectors by its polynomial content. B\'ezout then makes every
+column a polynomial multiple of the resulting primitive vector,
+and primitivity upstairs makes the combined multiplier constant.
+In particular $u$ has a nonzero positive column and is nonscalar.
+Multiplication by an old order unit preserves primitivity and newness
+by invertibility over $\C[S]$. It preserves $N$ as well.
+
+For $U_i=\beta-a_i$ put $U_J=\prod_{i\in J} U_i$, allowing
+multiplicities when specified. These are old units since the
+product of all $U_i$ is $-1$. Their degree vectors upstairs
+are sums of columns of the negative graph Laplacian, with
+diagonal $-K_i$ and off-diagonal entries $W_{ij}$.
+Downstairs divide by $m$.
+
+\begin{lemma}\label{exchange}
+Work over either parameter, with weight matrix $D$ as above.
+If a nonzero reduced representative $H$ has $X$-degree $p<d$ and leading
+coefficient of parameter degree $e$, there is a set $J$ of
+size $p$ such that
+\[
+ v_i(H)\ge e+D(i,J)\qquad (i\notin J).
+\]
+Also $H$ can be multiplied by a product of integral powers of
+the $U_i$ so that all its branch degrees are nonnegative.
+This second assertion allows a change of representative degree.
+\end{lemma}
+\begin{proof}
+Choose $F$ of size $p+1$ maximizing
+$\sum_{i<j,\ i,j\in F}D_{ij}-\sum_{i\in F}v_i(H)$.
+Interpolation gives
+\[
+ [X^p]H=\sum_{i\in F}H(\beta_i)
+       \bigg/\prod_{j\in F\setminus\{i\}}(\beta_i-\beta_j).
+\]
+For some $i$ we have $v_i(H)-D(i,F)\ge e$.
+Exchanging this $i$ with any outside vertex in the maximizing
+inequality proves the assertion with $J=F\setminus\{i\}$.
+
+For the reduction compare \cite{OneVal} and the graph divisor translations in \cite{BN}. Write $\Delta$ for the Laplacian. Among translates $v$ of the
+degree vector by $\Delta\Z^d$, minimize
+$\sum_i\max(0,-v_i)$. The minimizing vectors form a finite set
+because the sum is fixed. If a minimum has $v_q<0$, take one
+with that property minimizing $\sigma^t v$, where
+$\Delta\sigma=\one-d e_q$ and $e_q$ is a coordinate vector.
+Such a solution exists by connectivity. Start with $F=\{q\}$
+and adjoin any outside $i$ with $v_i<D(i,F)$. If this stops with
+$I=F^c$ nonempty, $v-\Delta\one_I$ is nonnegative on $I$
+and does not decrease any entry on $F$. Either negative mass
+decreases or $v_q$ stays negative and the linear functional
+decreases by $|I|$. Both are impossible. We have an ordering in
+which at each prefix $F$ every $i\in F$ satisfies $v_i<D(i,F)$.
+For the representative of this translate, of degree say $p'$,
+interpolation on the first $p'+1$ vertices would give a leading
+coefficient of strictly negative degree. This contradiction
+proves the claim.
+\end{proof}
+
+\begin{lemma}\label{make}
+Fix $1\le r\le d-1$. Consider a finite list of $T^p U_J$, with $p\ge0$ and multisets
+$|J|\le r$. Suppose some $p>0$ and some $J\ne\varnothing$,
+possibly in different terms. A primitive new representative of $X$-degree at most $r$ realizes
+the coordinatewise maximum of their degree vectors and zero.
+Any nonnegative vector so realized, or realized by another
+primitive new representative, can be increased by $\one$ repeatedly
+within the same power bound.
+\end{lemma}
+\begin{proof}
+For a term with $p>0$ also allow $T U_J$ in the combination.
+It satisfies the required upper bounds and its monic unit factor
+makes this term new, even when $T^p$ happens to be old.
+Here $|J|<d$ ensures that no reduction of the monic polynomial
+$U_J$ is needed. General complex coefficients avoid descent
+and ensure a nonzero nonscalar coordinate. At each point of
+positive prescribed degree the cancellation condition is a proper
+hyperplane. Now add a free constant, avoiding cancellation at
+degree zero and avoiding simultaneous coordinate vanishing at
+the finitely many roots of the chosen nonscalar coordinate.
+This proves the first assertion. For the second, use $Tu+c$ with
+a general constant. Multiplication by $T$ cannot put $u$ into
+$A_0$, since that would put all its columns on one $\C(S)$-line
+by expanding $1/T$ over $\C(S)$. The same finite exclusions
+give primitivity and the degrees all rise by one.
+\end{proof}
+
+\begin{lemma}\label{tail}
+For any vertex $i$, $L_1$ contains all integers from
+$K_i+(d-1)(d-2)$ onwards.
+\end{lemma}
+\begin{proof}
+Choose $Y\notin\C[P]$ of degree $L\ge d-2$ and take
+$X=[\beta_i Y]_++Z$, using the polynomial part upstairs and a
+general polynomial $Z$ of degree $e$, $0\le e\le d-2$.
+For $Y$ one may take $T^L+\lambda T$ for general $\lambda$,
+as $T\notin\C[P]$.
+The error $X-\beta Y$ has degree $e$ at $i$ and $L+W_{ij}$
+at each $j\ne i$. Avoid finitely many leading cancellations
+and $X=0$ at roots of $Y$ simultaneously. These exclude
+only finitely many proper affine subspaces, even for $e=0$. This gives
+$K_i+(d-1)L+e$, covering the stated tail.
+\end{proof}
+
+
+\section{The cost of a missing degree}\label{sec:upper}
+Fix a power bound $r$ with $1\le r\le d-2$ and put
+$h=r+1$, $\ell=d-h$. Assume for this section that
+$n\in L_{d-1}\setminus L_r$. For a partition $\mathcal F$ into
+nonempty blocks of size at most $\ell$ let $C(\mathcal F)$ be
+the sum of weights over unordered pairs in different blocks. Define
+\[
+ \eta(F)=\min\left\{|F|,\,1+\min_{i\in F}W(i,F)\right\}.
+\]
+\begin{proposition}\label{fire}
+There is such a partition with
+\[
+ n\ \ge\ C(\mathcal F)+\min_{F\in\mathcal F}\eta(F).
+ \tag{2}\label{marked}
+\]
+\end{proposition}
+\begin{proof}
+Start with a nonnegative degree vector of a full representative
+by Lemma~\ref{exchange}. A nonempty set $F$ of at most $\ell$
+vertices may fire if $b_i\ge W(i,F^c)$ on $F$. Multiplying by
+$U_F$ subtracts this amount there and adds $W(i,F)$ elsewhere.
+Every new representative still has $X$-degree $p\ge h$.
+Lemma~\ref{exchange} supplies $J$ of size $p$ whose complement
+can fire. Indeed it has between one and $d-h$ vertices and
+every member has at least the weight of its edges into $J$.
+Thus the process continues indefinitely. A vertex fires
+infinitely often, and so does each of its positive neighbors,
+since otherwise the latter would receive unbounded weight after
+their last firing. Connectivity proves this for every vertex.
+
+Stop a finite segment when all vertices have fired at least once.
+Group vertices by their last firing, most recent first. At the
+end of the segment each $b_i$ is at least the weight $x_i$ from
+$i$ to all earlier blocks in this list, received after its own
+last firing. Thus $\sum x_i=C(\mathcal F)$.
+The last-firing method for single vertices occurs, for instance,
+in \cite{BLS,KT}. For simultaneous firing compare \cite{CPS,Backman}. The vector
+$x$ is related to the divisor following Definition~2.1 in
+\cite{MSW}. To compare the conventions, orient the interblock
+edges toward earlier blocks. Disconnected blocks can be separated
+into their connected components without changing $x$. We keep
+the original blocks when computing the charge below.
+
+Apply the downstairs exchange assertion to any nonzero positive
+column of the final representative, obtaining a set $J$ of its
+$X$-degree, possibly empty. By \eqref{col},
+$b_i\ge 1+W(i,J)$ outside $J$. Let $F$ be the first block not
+contained in $J$ and put $A'=F\setminus J$. Then
+\[
+ \sum_{i\in A'}(b_i-x_i)\ge |A'|+
+                \sum_{i\in A'}W(i,F\cap J).
+\]
+If $A'=F$, this suffices. Otherwise the internal cut is at least
+the minimum row sum on $F$. Indeed this holds on any induced
+subgraph. For positive diameter $D$, partition it by distance
+$<D$. On one side $H$ of the cut every vertex sees a $D$-edge
+across the cut. If a side lies in a single class take that side,
+and otherwise either side works. For $i\in H$ the cut minus
+the row sum at $i$ is
+$\sum_{k\in H\setminus\{i\}}(W(k,F\setminus H)-W_{ki})\ge0$.
+Diameter zero is immediate. In particular the minimum of
+$|A'|+\sum_{i\in A'}W(i,F\setminus A')$ over nonempty $A'\subseteq F$
+is exactly $\eta(F)$. The full set and a singleton of minimum
+internal row sum realize the two candidates. Since $b_i-x_i\ge0$
+everywhere, this gives \eqref{marked}.
+\end{proof}
+
+In degree three use $r=1$. All blocks are singletons, so $n>B/2$.
+As $B/2\ge3K/2>K$ and $B/2,K$ are multiples of $m$, this contradicts
+Lemma~\ref{tail}. For the rest of the upper bound we may assume $d\ge4$.
+
+\begin{lemma}\label{global}
+Let $t$ be the size of the zero class of a vertex of cost $K$.
+For any partition as above, writing $C=C(\mathcal F)$, we have
+\[
+ B\ge\max(d,2t)K,\qquad C\ge\max\{hB/(2d),(t-\ell+1)K\}.
+\]
+When $2h\le d$ we also have
+\[
+ C\ge h(1-2h/d)K+h^2 B/d^2 .
+\]
+\end{lemma}
+\begin{proof}
+The zero class contributes $tK$ across its cut. Each outside
+vertex sees at least $t-\ell+1$ members of the class outside
+its own block, all at the same distance from it. This proves
+the bounds involving $t$.
+
+The matrix $W$ is nonpositive on the zero-sum subspace. Indeed
+it is a sum of threshold matrices $\one_{\{W_{ij}\ge q\}}$,
+$q=1,\ldots,\max W_{ij}$. Each is the adjacency matrix of a
+complete multipartite graph and has quadratic form minus the
+sum of squared part sums on that subspace. This is the negative
+type property, cf.\ \cite[Corollary 5.3]{Faver} after identifying zero classes. The block summation below also follows from \cite[Lemma 6]{Cev}. Applying it to
+$\one_A-(a/d)\one$, $a=|A|$, gives
+\[
+ I_A:=\one_A^t W\one_A\le (2a/d)K_A-(a/d)^2B,
+ \qquad K_A=\sum_{i\in A}K_i.
+\]
+Sum $I_F/|F|$ over blocks to get at most $B/d$.
+Thus $2C=B-\sum I_F\ge (1-\ell/d)B$.
+
+If $2h\le d$ and a block has size at least $h$, take the smaller
+side $A$ of its cut. Then $h\le a\le d/2$ and
+\[
+ C\ge K_A-I_A\ge g(a)=a(1-2a/d)K+(a/d)^2 B .
+\]
+Since $B\ge dK$, $g'(a)\ge(1-2a/d)K\ge0$. If every block is
+smaller than $h$, replace $\ell$ by $h-1$ in the preceding
+summation to get $C\ge B/4=g(d/2)\ge g(h)$.
+\end{proof}
+
+
+\begin{example}\label{failed}
+A tempting stronger estimate would replace $hB/(2d)$ by
+$pB/d^2$, with $p$ the number of crossing pairs. For $d=15$,
+$m=2$, centers $0,1,\ldots,13,S^7$ and $r=5$, take a block
+$J$ containing the moving vertex and eight constants. The
+partition into $J$ and $J^c$ has $C=84$, $B=392$, $p=54$.
+The element $T+U_J$ has degree one on $J$ and fourteen off it.
+Firing $J^c$ and then $J$ restores its vector. Even its norm
+degree $93$ is below $pB/d^2=94.08$. This refutes the estimate
+for recurrent firing. The degree itself is attainable at cap
+five by the next lemma.
+\end{example}
+
+\section{Intervals in the smaller module}\label{sec:interval}
+Hereafter all intervals are integral. For integers $x,b$ with
+$b\ge0$ write $x-[0,b]=[x-b,x]$.
+
+\begin{lemma}\label{interval}
+The following intervals and their translates by $d\Z_{\ge0}$
+are contained in $L_r$.
+\begin{enumerate}
+\item For distinct vertices $J$ with $1\le |J|\le r$ and $L\ge1$,
+\[
+ \sum_{i\in J}K_i+dL-
+     \left[0,\sum_{i\in J}\min(K_i,L)\right].
+ \tag{3}\label{distinct}
+\]
+\item Fix a zero class of size $t$, with common row sum $y$.
+Let $w'>0$ be an integral lower bound for all its external
+distances upstairs. For $1\le j\le r$, $L,s\ge0$, $L+s>0$,
+$s\le jw'$, set $q=\min(t,j-\lceil s/w'\rceil)$. Then we have
+\[
+ j y+dL+t s-[0,q\min(y,L+s)].
+ \tag{4}\label{single}
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For \eqref{distinct} use $T^L U_J$ and
+$T^{L-\delta_i}U_{J\setminus\{i\}}$ for all $i\in J$, with
+$0\le\delta_i\le\min(K_i,L)$. At $i$ the maximum equals
+$L+W(i,J)-\delta_i$, taking $\delta_i=0$ off $J$.
+Indeed the other terms at a marked vertex retain its factor
+and lose at least $K_i$ relative to $L+W(i,J)$.
+Apply Lemma~\ref{make} and sum.
+
+For \eqref{single} mark a subset $Q$ of $q$ vertices in the
+class. Take a multiset $M$ of size $j$ in the class containing
+$Q$. Use
+\[
+ T^L U_M,\qquad T^{L+s}U_Q,\qquad
+ T^{L+s-\delta_i}U_{Q\setminus\{i\}}\quad (i\in Q),
+ \qquad 0\le\delta_i\le\min(y,L+s).
+\]
+At an outside vertex of distance $v$ from the class the maximum
+is $L+jv$ since $(j-q)v\ge s$. Within the class it is $L+s$
+at unmarked vertices and $L+s-\delta_i$ at marked ones.
+The first term there has degree at most $L-y$ at a marked
+vertex. Lemma~\ref{make} applies also for $q=0$.
+The independent deficits in either construction give all
+integers in the stated interval.
+\end{proof}
+
+For Example~\ref{failed} use $j=5,L=0,s=2,w'=14$ to get
+$[90,98]$. More generally take the $j$ cheapest vertices in
+\eqref{distinct}, with $L=\lceil(d-1)/j\rceil\le K$.
+Their combined cost $v$ is at most $jB/d$. We obtain at least
+$d$ consecutive integers ending at $v+dL$, hence every integer
+greater than $v+d(L-1)$. In particular the following suffices
+to rule out a missing degree, by Proposition~\ref{fire} and
+Lemma~\ref{global}.
+\[
+ 1\le j\le r,\quad L=\lceil(d-1)/j\rceil\le K,\qquad
+ (h-2j)B\ge 2d^2(L-1).
+ \tag{5}\label{avg}
+\]
+
+
+\section{One moving center and the unbounded ranges}\label{sec:star}
+Suppose the zero classes have sizes $d-1$ and one. Translate
+the generator by a center of the large class. This preserves the
+filtration, primitivity and newness, as the change of coordinates
+is invertible over the old ring. The centers now have the form
+$c_1,\ldots,c_{d-1},Q(S)$ with distinct constants $c_i$.
+Write $S'=Q(P(T))$, of degree $K$, and $x$ for the new generator.
+We may use the smaller old ring $\C[S',x]$ for necessary
+conditions, since every new element remains new relative to
+this ring. When $K=2,3$, necessarily $m=K$ and $Q$ is linear,
+so the two old rings coincide. In fact these values of $K$
+already force such a configuration, since a minimum row has
+exactly one positive entry.
+
+\begin{lemma}\label{star}
+In this configuration every full degree lies in
+\[
+ \{Ka:a\ge d\}\ \cup\
+ \bigcup_{a\ge1,\ 1\le z<K}
+       [Ka+\max(1,d-a)z,Ka+dz].
+ \tag{6}\label{necessary}
+\]
+All indices are integral. For $K=2,3$ the cap $R=\lceil d/3\rceil$
+gives the full spectrum $[d+K-1,\infty)$.
+\end{lemma}
+\begin{proof}
+With $G(X)=\prod_{i<d}(X-c_i)$ we have
+$S'=x+1/G(x)$, hence $\C[S',x]=\C[x,1/G(x)]$.
+The $d$ simple poles of $S'$ are $\Omega=\{c_i:i<d\}\cup\{\infty\}$.
+Downstairs Laurent degree is pole order at these points,
+allowing negative values. Expand the element in columns for
+$S'$ and write their evaluations as
+\[
+ A_j(x+1/G(x),x)=H(x)p_j(x),\quad
+ p_j\in\C[X],\quad\gcd_j p_j=1,\quad D=\max_j\deg p_j .
+\]
+This follows by clearing denominators and extracting the polynomial
+gcd. Column independence implies $D\ge1$. Off $\Omega$, $H$ has
+no poles. Let $C$ count its zeros there with multiplicities.
+For $b_i'=\max_j v_i(A_j)$ put
+$\rho_i=\max\{j:v_i(A_j)=b_i'\}$. At finite marked points at
+least one $p_j$ is nonzero, and the maximum pole order at infinity
+among them is $D$. Summing the orders of $H$ on the projective
+line therefore gives
+\[
+ a=\sum_i b_i'=D+C,\qquad n=Ka+\sum_i\rho_i.
+\]
+If $t$ is the largest nonzero column index, then $1\le t<K$.
+Whenever $\rho_i<t$, the degree-$D$ homogenization of $p_t$
+vanishes at $i$, including the possible zero at infinity. Thus
+\[
+ n=Ka+dt-u,\qquad 0\le u\le t\min(D,d).
+ \tag{7}\label{loss}
+\]
+If $z=\max_i\rho_i>0$, apply the same zero count to $p_z$ to
+obtain \eqref{necessary}. If $z=0$, all $d$ points are zeros
+of the homogenization of $p_t$, so $a\ge D\ge d$.
+In particular $n\ge dt+(K-t)D+KC\ge d+K-1$.
+
+For $K=2,3$ and $1\le j\le R$, take $1+T q(x)$ with $q$
+monic of degree $j$ vanishing at exactly $b$ constant centers,
+$0\le b\le j$. It is primitive by its constant and highest
+coordinates and new by the latter. It has degree zero at these
+$b$ points, one at the other constants, and $Kj+1$ at infinity.
+This gives $[d+(K-1)j,d+Kj]$. For $K=3$ the intervals run
+without gaps from $d+2$ through at least $2d$, and
+$1+T^2(x-c_1)$ gives $2d+1$. For $K=2$ they cover
+$[d+1,d+2R]$. Also $T+U_J$ with the moving vertex and $j-1$
+constants in $J$ gives $2d-j$. Finally $x+\lambda T^2+T$
+gives $2d$ for general nonzero $\lambda$.
+Avoid both cancellation at infinity and the at most one choice
+with $\lambda T^2+T\in\C[S']$. As $3R\ge d$,
+there is no gap. All vectors are nonnegative, so
+Lemma~\ref{make} completes the proof.
+\end{proof}
+
+
+\begin{proposition}\label{range}
+For the upper bound of Theorem~\ref{main} it suffices to check
+$4\le d<600$ and $4\le K<160$.
+\end{proposition}
+\begin{proof}
+A failure at $R_*$ implies a failure at $r=R$, even when $d=6$.
+Use $h=R+1$ and $\ell=d-h$. Degree three and $K\le3$ have
+already been handled. For $K\ge160$ take
+$j=\lceil d/12\rceil=\lceil R/4\rceil$. Then $L\le12$ and
+$h/2-j\ge(R-1)/4$. For $R\ge6$ we have
+\[
+ (h/2-j)K\ge40(R-1)\ge33R\ge d(L-1).
+\]
+For $R=2,3,4,5$ the left hand side is at least $80,160,240,160$,
+respectively, and the right hand side is at most $24,63,120,90$.
+Thus \eqref{avg} holds since $B\ge dK$.
+
+For $d\ge600$ and $4\le K\le159$ the minimum row has a zero
+class of size $t\ge d-K/2\ge R\ge K-1$. Apply \eqref{single}
+with $L=1$, $s=0$ and $K-1\le j\le R$. The intervals
+$[d+j(K-1),d+jK]$ join to cover $[d+(K-1)^2,d+RK]$.
+We have
+\[
+ RK-(K-1)^2\ge d-1,\qquad
+ \frac{hB}{2d}\ge \frac{K(d-K/2)}{3}\ge d+(K-1)^2-1.
+\]
+For both numerical inequalities use $R\ge d/3$, then note
+that the differences are increasing in $d$ and concave in $K$,
+so it suffices to substitute $d=600$ and $K=4,159$.
+The middle bound uses $B\ge2tK$. Thus the interval and its
+translates cover every possible missing degree.
+\end{proof}
+
+
+\section{Finite verification of the upper bound}\label{sec:check}
+We give the reduction and the full enumeration rules. The
+supplement \texttt{verify\_extremum.py} implements them using
+only Python integers and the standard library. Run
+\texttt{python -B verify\_extremum.py} with assertions enabled.
+This section is a computer-assisted part of the proof.
+A failure at cap three in degree six implies failure at cap two.
+Thus the preliminary exclusions at $r=R$ are safe also in this
+degree. The final partition test must use the actual cap $R_*$.
+
+\paragraph{Maintaining attainable integers.}
+Use $r=R$ for the preliminary tests. For each residue $i$ modulo
+$d$, maintain a number $f_i\equiv i$ such that $f_i+d\Z_{\ge0}$
+is certified in $L_r$. Initialize with the first such numbers
+in the binary tail of Lemma~\ref{tail}. Insert a certified
+interval by taking minima, using its right endpoint and deficits
+from zero through at most $d-1$. Omitting larger deficits can
+only weaken this test. For \eqref{single}, loop over $1\le j\le r$,
+$0\le s\le jw'$ and $0\le L\le d$ with $L+s>0$.
+For fixed $j,s$ keep only the first admissible $L$ for each
+individual deficit. Reusing that same deficit at a later $L$
+adds a multiple of $d$. Larger $L$ can still introduce new deficits.
+One may stop when the width reaches $d-1$, $L+s\ge y$ or $q=0$.
+The function \texttt{same} also accepts $w'=0$ as a request for
+$s=0$ alone, with $q=\min(t,j)$.
+
+Write $b(d,K,t,B)$ for the maximum of the floors of the lower
+bounds for $C$ in Lemma~\ref{global}, including the last bound
+only when $2h\le d$. The positive charge in \eqref{marked}
+makes the lower inequality in \eqref{window} strict. A lower estimate for $B$ can be used
+throughout this test. In \eqref{avg} a successful test always has
+$h>2j$ since $d\ge4$ and $L\ge2$. Any missing $n$ satisfies
+\[
+ b(d,K,t,B)<n\le f_{n\bmod d}-d .
+ \tag{8}\label{window}
+\]
+
+\paragraph{Minimum row and radial distances.}
+The following loops together with the last tests below are
+exhaustive for a possible failure.
+\begin{enumerate}
+\item Loop over $4\le d\le599$ and $4\le K\le159$, performing
+a redundant test of \eqref{avg} at $K=160$, $B=160d$.
+Loop over $t_0=\max(1,d-\lfloor K/2\rfloor)\le t<d$.
+There must be a divisor $m\ge2$ of $K$ with $m(d-t)\le K$.
+Use $B\ge\max(d,2t)K$, \eqref{avg}, and \eqref{single} on the
+minimum class with $w'=2$, or $w'=K$ when $t=d-1$.
+Discard if \eqref{window} is empty for every residue.
+
+The shortcuts in \texttt{pairs0} use these same tests. One may
+replace $t$ by $t_0$ in lower bounds. If $t\ge r$, the $s=0$
+table for this class is independent of $t$. The joined intervals
+in Proposition~\ref{range} apply whenever $t\ge r\ge K-1$
+and the displayed length and coverage tests there hold with
+$b$ as the lower bound. Also, for $j\le r\le t$ the cost of
+$j$ vertices is exactly $jK$ in this class. Thus for
+$L=\lceil(d-1)/j\rceil\le K$, the test
+$jK+d(L-1)\le b$ suffices.
+
+\item For each allowed $m$, choose a vertex in this class as
+origin. Its positive distances in units of $m$ form a partition
+of $K/m$ into $d-t$ positive parts. Enumerate these in
+nondecreasing order. Group the vertices of equal distance $w$
+from the origin, restoring the factor $m$ and including the
+zero group. Distinct groups have mutual distance the larger
+radius. Record each group by $(w,u,x)$, where $u$ is its size
+and $x=\sum_{w'\ne w}\max(w,w')u_{w'}$ is the external
+contribution to each row. Use $B\ge\sum u\max(K,x)$, retest
+\eqref{avg} and \eqref{window}, and update the minimum class
+table with the actual smallest positive radius. Add the tables
+of any singleton groups of positive radius using $y=x$ and
+$w'=m$. Enumerate the remaining targets $f_i-d,f_i-2d,\ldots$
+strictly above $b$.
+
+\item For each positive group $(w,u,x)$ a possible row has
+zero class size $1\le t'\le u$ and cost a multiple $y$ of $m$
+with
+\[
+ \max(K,x+m(u-t'))\le y\le x+w(u-t').
+\]
+Discard row options certifying $n$ by \eqref{single}, with
+$w'=w$ if $t'=u$ and $w'=m$ otherwise, or by the binary tail
+at cost $y$. Every group must retain an option. The options need not all be compatible with one another.
+Retaining extra possibilities here is safe. Sort the row
+lower and upper estimates separately, repeating the minimum
+and maximum surviving costs $u$ times in each group and using
+$t$ copies of $K$ for the zero group. Sorting preserves the coordinatewise bounds
+on the order statistics. The sum of the lower list bounds $B$
+below. For each $j\le r$ the cost of the
+$j$ cheapest vertices is a multiple of $m$ between the
+corresponding prefix sums. If for some $j$ every such $v$
+satisfies
+\[
+ L=\lceil(n-v)/d\rceil\ge1,\qquad v+dL-n\le j\min(K,L),
+\]
+discard by \eqref{distinct}.
+
+\item Complete each positive group by all ultrametrics with
+zero classes allowed and distances in units of $m$ from zero
+through $k=w/m$, \emph{including} $k$. For $k=0$ or $u=1$
+use the zero matrix. Otherwise partition $u$ into block sizes,
+recurse with $k-1$ inside each block and put $k$ between
+blocks. Sort equal-size children lexicographically.
+This is exhaustive up to relabeling by taking the classes of
+distance $<k$, allowing a single class. Recheck row costs,
+zero classes and minimum positive distances, discarding a
+completion that violates minimality of $K$ or certifies the
+target. Combine the groups and use the actual $B$ and the
+$j$ cheapest vertices in \eqref{distinct} for $1\le L\le d$.
+\end{enumerate}
+
+
+\paragraph{Final tests.}
+For $d=6$ now use $r=3$, $\ell=2$ for constructions and
+partitions. In other degrees keep $r=R$. Apply in order
+the following three tests to each surviving $(d,n,m,W)$.
+\begin{enumerate}
+\item If the zero classes have sizes $d-1,1$, discard degrees
+outside \eqref{necessary}.
+\item Form vectors from Lemma~\ref{make} using one or two
+terms $T^p U_J$ with $0\le p\le\lfloor n/d\rfloor$ and
+$0\le |J|\le\min(3,r)$ drawn with repetition from the first
+four and last four vertices. Require a positive exponent and
+a nonempty multiset among the terms. Discard if the sum of
+the coordinatewise maximum including zero is at most $n$
+and congruent to $n$ modulo $d$. A failed search makes no
+exclusion.
+\item Compute the minimum right hand side of \eqref{marked}
+over all partitions with blocks of size at most $\ell$.
+Write $I(F)=\sum_{i<j,\ i,j\in F}W_{ij}$. On a remaining
+multiset $A$ of identical-row types maximize the internal
+weight, either without a mark ($M_0$), or with one block
+marked and charged its $\eta$ ($M_1$). With $A'=A\setminus F$,
+\[
+ \begin{aligned}
+ M_0(A)&=\max_F\big(I(F)+M_0(A')\big),\\
+ M_1(A)&=\max_F\big(I(F)+\max(M_1(A'),M_0(A')-\eta(F))\big).
+ \end{aligned}
+\]
+Take all blocks containing a fixed remaining vertex.
+The empty values are zero and $-\infty$, respectively
+(the code uses $-10^9$, smaller than any feasible marked
+value even after adding all internal weights, as $d\le599$
+and $W_{ij}\le K\le159$ by the radial description).
+Symmetry within zero classes justifies the multiplicity states.
+At the full multiset the desired minimum is $B/2-M_1$.
+Discard if it strictly exceeds $n$.
+\end{enumerate}
+
+\begin{center}
+\begin{tabular}{lr}
+\hline
+Stage & Records\\
+\hline
+Triples $(d,K,t)$ after initial tests & 470\\
+Radial profiles with target & 18\,303\\
+After row and cost tests & 257\\
+Completed matrices with target and $m$ & 245\\
+\hline
+Removed by \eqref{necessary} & 38\\
+Removed by explicit constructions & 141\\
+Removed by \eqref{marked} & 66\\
+Unresolved & 0\\
+\hline
+\end{tabular}
+\end{center}
+
+The counts refer to records of the indicated loops. In particular
+a profile can have several targets, and a matrix can occur with
+different substitution degrees. The largest surviving $d$ in the
+first row is $63$, an output of the loop through $599$.
+
+For a boundary example, take two zero classes of size three and
+cross weight six, $n=37$. The last test has $\ell=2$.
+The total weight is $54$ and at most three positive pairs can
+be internal. Hiding three requires three mixed pairs, each
+with charge two, giving $36+2=38$. Hiding fewer leaves at
+least $42$ crossing. The strict bound $n>C$ alone would not
+exclude this target. The enumeration proves the upper bound
+in Theorem~\ref{main}. A separate export, \texttt{last\_records.py},
+shares the preliminary enumeration and recomputes the last three
+tests by choosing the marked block first and minimizing its
+charge directly over nonempty subsets. This comparison alone
+does not check the preliminary enumeration.
+
+For a separate check, the accompanying package also implements
+the four preliminary stages by inverting the deficit inequalities
+and extending ultrametrics one vertex at a time. If $i$ is an old
+vertex nearest to a new one at distance $z$, its new distance to
+any old vertex $j$ is $\max(z,W_{ij})$. This follows from the
+strong triangle inequality and minimality of $z$, including ties.
+Comparison uses the tree of distance classes, with multiplicities.
+The partition certificates for $d\le9$ can be checked by enumerating
+all labelled partitions.
+
+The only partition exclusion with $d>9$ has $d=30$, $n=211$
+and two classes of size fifteen at distance two upstairs.
+Here $\ell=19$. For an independent check, put
+$H(t)=2\lfloor t^2/4\rfloor$. A block of size $t$ hides at most
+$H(t)$ edge weight. As the successive differences of $H$ are
+nondecreasing, $u$ remaining vertices hide at most
+$H(\min(u,19))+H(\max(0,u-19))$. For a marked block containing
+$a,b$ vertices of the two classes put $u=30-a-b$. The minimum of
+\[
+ 450-2ab-H(\min(u,19))-H(\max(0,u-19))+\min(a+b,1+2\min(a,b))
+\]
+for $0\le a,b\le15$, $1\le a+b\le19$, is $221$ by direct substitution.
+The blocks $(1,0),(9,10),(5,5)$ attain it, with the first marked.
+
+
+\section{An integral construction in every degree}\label{sec:cubic}
+For $I=\{1,\ldots,d-1\}$ choose mutually distinct primes $p_E$,
+one for each $E\subseteq I$ with $|E|\le R-1$, including
+the empty set. Take the centers $c_1,\ldots,c_{d-1},S$ with
+\[
+ c_i=\prod_E p_E^{\lambda(i,E)},\qquad
+ \lambda(i,E)=\begin{cases}d&i\in E,\\ i&i\notin E.\end{cases}
+ \tag{9}\label{integral}
+\]
+They are distinct by the prime for the empty set. Only existence
+and an explicit prescription are intended here. These integers
+can be large.
+
+\begin{lemma}\label{dichotomy}
+With these centers and any $m\ge2$, use the notation of
+Lemma~\ref{star}, now with $S'=S$ and $K=m$. If a primitive new representative
+has $X$-degree at most $r\le R$, then
+\[
+                  a\le r\quad\text{or}\quad a\ge d-r .
+\]
+\end{lemma}
+\begin{proof}
+Suppose $r<a<d-r$. Write the columns as polynomials $A_j(S,X)$
+of $X$-degree at most $r$. Each $A_i p_j-A_j p_i$ vanishes at
+$x$ and has $X$-degree at most $r+D\le r+a<d$. Irreducibility
+over $\C(S)$ therefore makes all these polynomial identities.
+Choose $b_j(X)$ with $\sum_j b_jp_j=1$. Then
+$F=\sum_j b_jA_j\in\C[S,X]$ satisfies $A_j=Fp_j$ for every $j$. Then
+\[
+ H(x)=F(x+1/G(x),x),\qquad
+ k=\deg_X F\le r-D,\quad C=a-D>k,\quad C+k\le d-3 .
+\]
+Indeed a column with $\deg p_j=D$ bounds $k$, and
+$C+k\le a+r-2D\le d-3$ since $D\ge1$.
+Let $b=\deg_S F$, $B_0(X)=[S^b]F$ and
+$J(X)=G(X)^b F(X+1/G(X),X)$. This is a nonzero polynomial
+and $J(c_i)=B_0(c_i)$ for all $i$. Let $E$ consist of the
+indices with $J(c_i)=0$. Then $U=\prod_{i\in E}(X-c_i)$
+divides $B_0$, so $e=|E|\le k\le R-1$.
+Factor $J=h_0 U Q$, where $h_0$ has degree $C$ and
+$Q=\prod_{i\in E}(X-c_i)^{z_i}$ with $z_i\ge0$. Indeed the
+zeros away from the marked points are exactly those counted
+in $C$. Putting $k'=k-e$ gives
+\[
+ h_0(c_i)Q(c_i)=(B_0/U)(c_i)\quad(i\notin E),\qquad
+ \deg(B_0/U)\le k',\quad d-1-e\ge C+k'+2.
+\]
+If $q=\deg Q\le k'$, the difference is nonzero of degree
+$C+q$ since $C>k$. It has too many roots.
+
+If $q>k'$, choose any $C+k'+2$ remaining points in increasing
+index order and evaluate the following list on them.
+\[
+ 1,X,\ldots,X^{k'},\ Q,XQ,\ldots,X^C Q.
+\]
+The resulting square integer matrix has nonzero determinant.
+In fact $\operatorname{ord}_{p_E}c_i=i$ for $i\notin E$
+and $\operatorname{ord}_{p_E}(c_i-c_j)=i$ for $j\in E$.
+Thus the row of entry valuations at $i$ is $i$ times
+$(0,1,\ldots,k',q,\ldots,q+C)$, a strictly increasing list.
+In the determinant the reversing permutation uniquely minimizes
+the sum of valuations, since swapping any increasing pair of
+assigned slopes decreases it strictly. This term cannot cancel.
+The determinant is therefore nonzero over $\C$ as well, contradicting
+the displayed relation. This use of a unique extremal permutation
+is standard in tropical determinant arguments, cf.\ \cite{GN}.
+Only integers were subjected to a valuation.
+\end{proof}
+
+\begin{example}
+The column condition in Lemma~\ref{dichotomy} matters.
+For $d\ge4$ take $c$ the largest constant in \eqref{integral},
+$g(X)=(X-c)/G(X)$, and
+\[
+                  A=(S-c-g'(c))(X-c)-g(c).
+\]
+This is a primitive old representative. On the $x$-line it equals
+$(x-c)^2-g'(c)(x-c)+g(x)-g(c)$ and has a double zero at $c$,
+since $1+g''(c)/2>0$ by differentiating the product of
+positive reciprocal factors there. It has simple poles at the other
+$d-2$ constants and a double pole at infinity. Thus $D=0$
+and $a=d-2$ lies strictly between $1$ and $d-1$. The same
+holds for the new but imprimitive $TA$. The conclusion with
+$r=1$ fails if either hypothesis is dropped.
+\end{example}
+
+\begin{proposition}\label{first}
+Use \eqref{integral} and $S=T^3$. For every $1\le r<d$,
+\[
+        L_r\cap(-\infty,2d]=[d+2,\min(d+3r,2d)].
+\]
+The first full cap is $R$, and each step up to it is strict.
+\end{proposition}
+\begin{proof}
+The constructions of Lemma~\ref{star} give the inclusion from
+right to left and settle $r\ge R$. For $r<R$ and $n\le2d$,
+\eqref{loss} rules out $t=2$ since it would give
+$n\ge2d+D+3C$. Thus $t=1$ and $n\ge d+2a$.
+We have $a\le d/2$ and $r<d/3$, so Lemma~\ref{dichotomy}
+gives $a\le r$. Consequently $n\le d+3r$.
+For the next step take $1+Tq(x)$ with
+$q(X)=(X-c_1)(X-c_2)X^{r-1}$. All the $c_i$ are nonzero, so
+exactly two constant centers are roots. Its norm degree is
+$d+3(r+1)-2=d+3r+1\le2d$.
+\end{proof}
+
+
+\section{The extra step in degree six}\label{sec:six}
+Here take $S=T^m$ and the ordered centers
+\[
+                     0,1,S,S+1,2S,2S+1 .
+\]
+The downstairs graph has three pairs, weight zero within each
+pair and one between pairs. Every row sum is four.
+
+\begin{proposition}\label{six}
+For each $m\in\{3,5\}$ we have both strict steps with these centers,
+\[
+           7m+4\in L_2\setminus L_1,\qquad
+           6m+3\in L_3\setminus L_2 .
+\]
+\end{proposition}
+\begin{proof}
+The two elements
+\[
+               U_5+T U_2U_6,\qquad T+U_1U_3U_5
+\]
+have respective degree vectors
+\[
+ (m+1,m,2m+1,2m+1,m+1,0),\qquad
+ (1,2m,1,2m,1,2m).
+\]
+In the first vector, at vertex six the first term has degree zero
+because vertices five and six form a pair. The quadratic
+coefficient of the first element is $T$, and at $T=0$ its
+linear coefficient is one. The second element is monic in the
+generator. Both are primitive and new.
+
+\paragraph{Binary exclusion.}
+Let $X-\beta Y$ be primitive and new, $L=\deg_T Y\ge0$ and $e$
+the minimum of its six error degrees, taken at $i$. At any other
+vertex $k$ the degree is $\max(e,L+mw_{ik})$ because at equality
+a decrease would contradict minimality. Hence
+\[
+ n=e+\max(e,L)+4\max(e,L+m).
+\]
+Write $X_j,Y_j$ for the columns of $X,Y$. Choose $j\ne k$ with
+$X_jY_k-X_kY_j\ne0$. Subtracting $\beta_i$ times the second row
+from the first and using \eqref{col} gives
+\[
+ 0\le m\deg_S(X_jY_k-X_kY_j)\le e+L-j-k .
+\]
+Thus $e+L\ge1$. If $e<0$, then $L\ge4m$, since otherwise
+$X-a_iY$ is a polynomial of negative degree, forcing proportional
+columns. In that case $n\ge20m+1$. If $e\ge L$ then $n$ is even.
+In the remaining case $n-4m\in[5L,6L]$. The two desired
+odd values have remainders $13,9$ for $m=3$ and $19,13$
+for $m=5$, all outside these intervals for integral $L$.
+Neither value is binary. The restriction on $m$ matters for
+these witnesses. At $m=8$ the first target $60$ is already
+attained by $T^3+1-\beta T^5$. The coordinates are coprime and
+new, and the error at the zero center has degree three.
+The other five errors have degrees $5,13,13,13,13$.
+
+\paragraph{Quadratic exclusion with small column sum.}
+Suppose a primitive new element of $X$-degree at most two
+has columns $A_j$. Set
+\[
+ b_i'=\max_j v_i(A_j),\quad b=\sum_i b_i',\quad
+ \rho_i=\max\{j:v_i(A_j)=b_i'\}.
+\]
+Thus $n=mb+\sum_i\rho_i$. We claim that if $b\le6$, then
+$n$ is even or is in $L_1$.
+
+A general complex linear combination of the columns attains
+all the maxima simultaneously by avoiding finitely many proper
+hyperplanes. Apply the nonnegative translation of Lemma~\ref{exchange}
+to it and multiply every column by that same old unit. This
+translates their maxima to nonnegative values with sum $b$.
+If a new maximum is at least four, multiply once by its natural
+unit. That entry drops by four and the other entries, previously
+at most two, increase by at most one. Thus all maxima are at
+most three. Denote the total unit multiplier by $V$, the resulting
+columns by $B_j=VA_j$, and their maxima by $b_i''$.
+
+Interpolate each $B_j$ on the six vertices. Every denominator
+has degree four, so the coefficient of $X^5$ is zero.
+Write $p$ for the largest $X$-degree among the reduced columns.
+If $p\le1$, the translated element proves $n\in L_1$. Otherwise
+$2\le p\le4$, and exchange gives $|J|=p$ with
+$b_x''\ge w(x,J)$ for $x\notin J$. The cut is at least six.
+For two vertices its weight is $8-2w_{ij}$, for four use
+the complement, and for three it is twelve minus twice the
+number of internal positive edges. Thus
+\[
+ b=6,\qquad b_i''=0\quad(i\in J),\qquad
+ b_x''=w(x,J)\quad(x\notin J).
+\]
+Both sides meet at least two pairs, by the equality cases
+of these counts. In particular $U_J$ has strictly negative
+degrees on $J$ and strictly positive ones outside it.
+
+Each $B_j$ now has the form $\alpha_j U_J+\gamma_j$ with
+$\alpha_j,\gamma_j\in\C$. Indeed on $J$ and one outside
+vertex, the interpolation terms for the $X^p$ coefficient all
+have degree at most zero. Hence this coefficient $\alpha_j$
+is constant. Subtract $\alpha_j U_J$ to leave degree $<p$,
+with branch degrees at most zero on $J$. If the remaining
+$X$-degree is $p'>0$, interpolate on $p'+1$ vertices of $J$
+including two from different pairs. Each denominator has positive
+degree, a contradiction. A scalar remainder must be constant
+by the bounds on $J$.
+
+Column independence ensures that the $B_j$ span $1,U_J$
+over $\C$. For $p=2,4$ we have
+\[
+ n=6m+p\max_{\gamma_j\ne0}j+(6-p)\max_{\alpha_j\ne0}j,
+\]
+which is even. For $p=3$, multiplication back by $V^{-1}$
+puts both $V^{-1}$ and $V^{-1}U_J$ in the original complex
+column span. The former has $X$-degree at most two, while its
+product with the monic cubic has degree three through five
+with no reduction modulo $f$. This is impossible. The claim follows.
+
+\paragraph{The endpoint for cubic substitution.}
+For $n=6m+3$ and $m=5$ the claim suffices.
+Indeed $b\le\lfloor(6m+3)/m\rfloor$. When $m=3$,
+only $b=7$ remains. Then every $\rho_i=0$.
+A nonzero positive column $G_1$ satisfies
+$v_i(G_1)\le b_i'-1$ at every vertex, so $N_0(G_1)\le1$.
+It must be a unit. Indeed after nonnegative translation,
+positive $X$-degree would imply a cut of at least four by
+exchange, and a nonconstant scalar has norm degree at least six.
+After multiplying all columns by $G_1^{-1}$ their maxima are
+at least one and still sum to seven. If their largest $X$-degree
+is $p\ge2$, exchange gives a sum at least $p$ plus the cut of
+a $p$-set. This is at least eight for $p=2,3,4$ and nine for
+$p=5$. Thus the translated representative is binary, already
+excluded. This settles the endpoint.
+\end{proof}
+
+Proposition~\ref{first} attains the upper bound except in degree
+six, where Proposition~\ref{six} attains it. This completes the
+proof of Theorem~\ref{main}.
+
+\paragraph{AI use and verification.}
+Earlier versions underwent AI-assisted mathematical review.
+OpenAI Codex (GPT-6, desktop application, 29 December 2026)
+checked proofs, compared related versions, assisted with
+bibliographic verification and revised the English text. It
+also developed additional checks of the finite computation,
+including the second enumeration and the direct calculation for thirty vertices. The finite
+verification in Section~\ref{sec:check} is part of the proof
+of the upper bound. The extra checks do not replace it. The manuscript was primarily AI-generated; independent human verification is not claimed.
+
+\appendix
+\section{Recovering the finite verifier}\label{code}
+The complete program is stored in comment lines of this single
+\LaTeX{} file. Save the source as \texttt{extremal\_chains.tex}
+and run the following as a Python script in the same directory.
+It extracts the program without executing it.
+\begin{verbatim}
+from pathlib import Path
+rows = Path("extremal_chains.tex").read_bytes().splitlines()
+code = b"".join(row[2:] + b"\n" for row in rows if row.startswith(b"%|"))
+Path("verify_extremum.py").write_bytes(code)
+\end{verbatim}
+The extracted file has SHA-256 digest
+\begin{center}\small\ttfamily
+c4ab1dd7b18e8e05e6d57ff6fee41ad6f7c56c0bac939a5f9646840ccbee0625
+\end{center}
+Run \texttt{python -B verify\_extremum.py} with CPython 3.10 or
+later, with assertions enabled. The program requires no third-party
+packages or data files. Compare the counts with Section~\ref{sec:check}.
+An assertion checks that no case survives.
+The separate reproducibility package also contains the final records
+and optional independent tests of individual certificates.
+
+\begin{thebibliography}{99}\raggedright\small\setlength{\itemsep}{3pt}
+\bibitem{Backman} S. Backman,
+A bijection between the recurrent configurations of a hereditary chip-firing model and spanning trees,
+\href{https://arxiv.org/abs/1207.6175v2}{arXiv:1207.6175v2}.
+\bibitem{BN} M. Baker and S. Norine,
+\href{https://doi.org/10.1016/j.aim.2007.04.012}{Riemann--Roch and
+Abel--Jacobi theory on a finite graph},
+Adv. Math. 215 (2007), 766--788.
+\bibitem{BLS} A. Bj\"orner, L. Lov\'asz and P. W. Shor,
+\href{https://doi.org/10.1016/S0195-6698(13)80111-4}{Chip-firing games on graphs},
+European J. Combin. 12 (1991), 283--291.
+\bibitem{CPS} S. Caracciolo, G. Paoletti and A. Sportiello,
+\href{https://arxiv.org/abs/1112.3491v1}{Multiple and inverse topplings in the Abelian sandpile model},
+arXiv:1112.3491v1.
+\bibitem{Cev} A. Cevallos, F. Eisenbrand and R. Zenklusen,
+\href{https://arxiv.org/abs/1511.07077v1}{Max-sum diversity via convex programming},
+\href{https://doi.org/10.4230/LIPIcs.SoCG.2016.26}{SoCG 2016, LIPIcs 51,
+article 26}, arXiv:1511.07077v1.
+\bibitem{Chen} P. Chen,
+\href{https://aixiv.online/html/2612.10221v1}{Split Thue equations with
+strictly increasing degrees and a diameter criterion for units},
+preprint, aiXiv:2612.10221v1 [math.NT], 24 December 2026.
+\bibitem{Faver} T. Faver, K. Kochalski, M. Murugan, H. Verheggen,
+E. Wesson and A. Weston,
+\href{https://arxiv.org/abs/1201.6669v5}{Roundness properties of ultrametric spaces},
+\href{https://doi.org/10.1017/S0017089513000438}{Glasg. Math. J.
+56 (2014), 519--535}, arXiv:1201.6669v5.
+\bibitem{FJ} C. Fuchs and B. Jadrijevi\'c,
+\href{https://doi.org/10.1017/S0305004107000217}{On a parametric family of
+Thue inequalities over function fields},
+Math. Proc. Cambridge Philos. Soc. 143 (2007), 9--23.
+\bibitem{FJP} C. Fuchs, A. Jurasi\'c and R. Paulin,
+\href{https://doi.org/10.1007/s00605-015-0864-y}{Elementary resolution of
+a family of quartic Thue equations over function fields},
+Monatsh. Math. 180 (2016), 205--211.
+\bibitem{Gaal} I. Ga\'al,
+\href{https://doi.org/10.4064/aa-51-1-61-73}{Inhomogeneous norm form
+equations over function fields}, Acta Arith. 51 (1988), 61--73.
+\bibitem{GN} S. Gaubert and A. Niv,
+\href{https://doi.org/10.1016/j.jalgebra.2018.07.005}{Tropical totally
+positive matrices}, J. Algebra 515 (2018), 511--544.
+\bibitem{KT} V. Kiss and L. T\'othm\'er\'esz,
+Chip-firing games on Eulerian digraphs and NP-hardness of computing
+the rank of a divisor on a graph,
+\href{https://doi.org/10.1016/j.dam.2015.04.030}{Discrete Appl. Math.
+193 (2015), 48--56}.
+\bibitem{MSW} M. Manjunath, F.-O. Schreyer and J. Wilmes,
+\href{https://arxiv.org/abs/1210.7569v3}{Minimal free resolutions of the $G$-parking function ideal and the toppling ideal},
+arXiv:1210.7569v3.
+\bibitem{Zi} V. Ziegler,
+\href{https://doi.org/10.5802/jtnb.587}{Thomas' conjecture over function fields},
+J. Th\'eor. Nombres Bordeaux 19 (2007), 289--309.
+\bibitem{Binary} \emph{The degree spectrum of primitive values
+after polynomial substitution}, related project manuscript.
+\bibitem{PB} \emph{Primitive norm degrees in a power basis
+after polynomial substitution}, related project manuscript.
+\bibitem{Stab} \emph{Sharp binary stabilization of norm degrees
+in split polynomial orders}, related project manuscript.
+\bibitem{OneVal} \emph{Small norms and unit bases in split orders
+over a valued domain}, related project manuscript.
+\bibitem{Columns} \emph{Two coefficient columns and the first two
+thresholds for primitive Thue values after substitution}, related project manuscript.
+
+\end{thebibliography}
+%|"""Finite verification of the upper bound. CPython 3.10+, no packages.
+%|All arithmetic is integral. No input files, cache files or external calls.
+%|The mathematical reductions and the meaning of the counts are in the article.
+%|"""
+%|from itertools import product
+%|from functools import lru_cache
+%|from collections import Counter
+%|if not __debug__: raise RuntimeError("Assertions required. Do not use -O.")
+%|
+%|def sizes(d):
+%|    # A preliminary cap r. For d=6 all these estimates remain
+%|    # necessary for a failure at the larger cap 3.
+%|    r=(d+2)//3
+%|    return r,d-1-r,r+1
+%|
+%|def avgok(d,K,B):
+%|    r,l,h=sizes(d)
+%|    # C >= h B/(2d), and the j cheapest vertices cost <= j B/d.
+%|    for j in range(1,r+1):
+%|        L=(d-2)//j+1
+%|        if L<=K and (h-2*j)*B >= 2*d*d*(L-1): return True
+%|    return False
+%|
+%|def bound(d,K,t,B):
+%|    r,l,h=sizes(d)
+%|    c=max(h*B//(2*d), (t-l+1)*K)
+%|    if 2*h<=d:
+%|        c=max(c,(h*(d-2*h)*d*K+h*h*B)//(d*d))
+%|    return c
+%|
+%|def initial(d,K):
+%|    # Binary tail: first certified number for each residue.
+%|    base=K+(d-1)*(d-2)
+%|    return [base+(i-base)%d for i in range(d)]
+%|
+%|def put(f,x,w):
+%|    d=len(f)
+%|    for k in range(min(w+1,d)):
+%|        if f[(x-k)%d]>x-k:f[(x-k)%d]=x-k
+%|
+%|def same(f,K,t,W,start=0):
+%|    # W is a lower bound for external weights. W=0 requests s=0 only.
+%|    # For each s a longer L repeats all older deficits shifted by d.
+%|    d=len(f)
+%|    r=(d+2)//3
+%|    for j in range(1,r+1):
+%|        for s in range(start,j*W+1):
+%|            q=min(t,j-((s+W-1)//W if s else 0))
+%|            first=0
+%|            for L in range(int(s==0),d+1):
+%|                w=min(d-1,q*min(K,L+s))
+%|                x=j*K+d*L+t*s
+%|                for p in range(first,w+1):
+%|                    if f[(x-p)%d]>x-p:f[(x-p)%d]=x-p
+%|                first=w+1
+%|                if w==d-1 or L+s>=K or q==0: break
+%|    return max(f)-d
+%|
+%|def pairs0(limit):
+%|    for d in range(4,limit+1):
+%|        r,l,h=sizes(d)
+%|        assert avgok(d,160,d*160)
+%|        for K in range(4,160):
+%|            if avgok(d,K,d*K):continue
+%|            t0=max(1,d-K//2)
+%|            if t0>=r and r>=K-1 and r*K>=(K-1)**2+d-1 and d+(K-1)**2-1<=bound(d,K,t0,max(d,2*t0)*K):continue
+%|            if t0>=r and any(((d-2)//j+1)<=K and j*K+d*((d-2)//j)<=bound(d,K,t0,max(d,2*t0)*K) for j in range(1,r+1)):continue
+%|            pre=initial(d,K)
+%|            if same(pre,K,r,0)<=bound(d,K,t0,max(d,2*t0)*K) and t0>=r:continue
+%|            for t in range(t0,d):
+%|                if not any(K%z==0 for z in range(2,K//(d-t)+1)):continue
+%|                B=max(d,2*t)*K
+%|                if avgok(d,K,B):continue
+%|                b=bound(d,K,t,B)
+%|                if t>=r and max(pre)-d<=b:continue
+%|                f=pre.copy() if t>=r else initial(d,K)
+%|                g=same(f,K,t,K if t==d-1 else 2,int(t>=r))
+%|                if g>b:yield d,K,t,g,b
+%|
+%|def parts(n,size,minimum=1):
+%|    if size==0:
+%|        if n==0:yield ()
+%|        return
+%|    for a in range(minimum,n//size+1):
+%|        for z in parts(n-a,size-1,a): yield (a,)+z
+%|
+%|def profiles(d,K,t):
+%|    for m in range(2,K//(d-t)+1):
+%|        if K%m:continue
+%|        for ys in parts(K//m,d-t):
+%|            y=tuple(i*m for i in ys)
+%|
+%|            blocks=[(0,t)]+list(Counter(y).items())
+%|            groups=[]
+%|            for w,u in blocks:
+%|                ext=sum(max(w,w1)*v for w1,v in blocks if w!=w1)
+%|                groups.append((w,u,ext))
+%|            yield m,groups
+%|
+%|def small(ds):
+%|    for d,K,t,g,b in ds:
+%|        r,l,p=sizes(d)
+%|        for m,groups in profiles(d,K,t):
+%|            B=sum(max(K,x)*u for w,u,x in groups)
+%|            if avgok(d,K,B):continue
+%|            bound0=bound(d,K,t,B)
+%|            if g<=bound0:continue
+%|            f=oned(d,K,t,groups[1][0]).copy()
+%|            # add the intervals from a single point row
+%|            for w,u,x in groups[1:]:
+%|                if u==1:
+%|                    f=list(map(min,f,oned(d,x,1,m)))
+%|            assert all(a%d==i for i,a in enumerate(f))
+%|            for a in f:
+%|                for n in range(a-d,bound0,-d):
+%|                    yield d,n,K,m,groups,B
+%|
+%|@lru_cache(None)
+%|def oned(d,K,t,w):
+%|    f=initial(d,K)
+%|    same(f,K,t,w)
+%|    return f
+%|
+%|# Necessary individual row constraints on each distance class
+%|def options(d,n,m,K,g):
+%|    w,u,x=g
+%|    ans=[]
+%|    for t in range(1,u+1):
+%|        for y in range(max(K,x+m*(u-t)),x+w*(u-t)+1,m):
+%|            if oned(d,y,t,w if u==t else m)[n%d]>n:
+%|                ans.append((y,t))
+%|    return ans
+%|
+%|def multi(d,n,K,j,v):
+%|    L=(n-v+d-1)//d
+%|    return L>=1 and v+d*L-n<=j*min(K,L)
+%|
+%|def coarse(cases):
+%|    for d,n,K,m,gs,B in cases:
+%|        t=gs[0][1]
+%|        sets=[options(d,n,m,K,g) for g in gs[1:]]
+%|        if not all(sets):continue
+%|        lows=sorted([K]*t+sum(([min(f)[0]]*g[1] for f,g in zip(sets,gs[1:])),[]))
+%|        high=sorted([K]*t+sum(([max(f)[0]]*g[1] for f,g in zip(sets,gs[1:])),[]))
+%|        if bound(d,K,t,sum(lows))>=n:continue
+%|        r,l,h=sizes(d)
+%|        if any(all(multi(d,n,K,j,v) for v in range(sum(lows[:j]),sum(high[:j])+1,m)) for j in range(1,r+1)):continue
+%|        yield d,n,K,m,gs,B
+%|
+%|@lru_cache(None)
+%|def mats(u,k):
+%|    # Unlabelled ultrametrics. The classes of distance < k have
+%|    # mutual distance k. Equal size children are sorted.
+%|    if u==1 or k==0:return (((0,)*u,)*u,)
+%|    out=[]
+%|    for s in range(u,0,-1):
+%|        for blocks in parts(u,s):
+%|            for gs in product(*(mats(v,k-1) for v in blocks)):
+%|                if any(x==y and a>b for x,y,a,b in zip(blocks,blocks[1:],gs,gs[1:])):continue
+%|                M=[]
+%|                for z,g in enumerate(gs):
+%|                    b=len(M)
+%|                    M.extend((k,)*b+row+(k,)*(u-b-len(g)) for row in g)
+%|                out.append(tuple(M))
+%|    return tuple(out)
+%|
+%|
+%|@lru_cache(None)
+%|def byprof(u,k):
+%|    b={}
+%|    for mat in mats(u,k):
+%|        h=tuple(sorted(set((sum(row),row.count(0),min((x for x in row if x),default=k)) for row in mat)))
+%|        b.setdefault(h,[]).append(mat)
+%|    return b
+%|
+%|def group(d,n,m,K,g):
+%|    w,u,x=g
+%|    for h,ms in byprof(u,w//m).items():
+%|        if all(x+m*y>=K and oned(d,x+m*y,t,v*m)[n%d]>n for y,t,v in h):
+%|            yield from ms
+%|
+%|def graphs(smallset):
+%|    for d,n,K,m,gs,B in smallset:
+%|        r,l,p=sizes(d)
+%|        for subs in product(*(group(d,n,m,K,g) for g in gs[1:])):
+%|            M=[]
+%|            for (w,u,x),g in zip(gs,(mats(gs[0][1],0)[0],)+subs):
+%|                prefix=(w,)*len(M)
+%|                tail=sum(((v,)*s for v,s,y in gs if v>w),())
+%|                M.extend(prefix+tuple(i*m for i in row)+tail for row in g)
+%|            ks=sorted(map(sum,M))
+%|            if min(ks)!=K:continue
+%|            B=sum(ks)
+%|            if n<=bound(d,K,gs[0][1],B):continue
+%|            f=initial(d,K)
+%|            for j in range(1,r+1):
+%|                for L in range(1,d+1):
+%|                    put(f,sum(ks[:j])+L*d,sum(min(s,L) for s in ks[:j]))
+%|            if f[n%d]<=n:continue
+%|            yield d,n,m,tuple(M)
+%|
+%|@lru_cache(None)
+%|def cut(M):
+%|    d=len(M)
+%|    r,l,h=sizes(d)
+%|    if d==6:l=2
+%|    types=tuple(dict.fromkeys(M))
+%|    ind=[M.index(row) for row in types]
+%|    w=tuple(tuple(row[i] for i in ind) for row in types)
+%|    def inside(c):
+%|        return sum(u*v*w[i][j] for i,u in enumerate(c) for j,v in enumerate(c))//2
+%|    def penalty(c):
+%|        return min([sum(c)]+[1+sum(x*y for x,y in zip(c,w[i])) for i,a in enumerate(c) if a])
+%|    @lru_cache(None)
+%|    def best(c):
+%|        # Maximum internal weight and maximum with one marked block
+%|        # charged its positive-column penalty, respectively.
+%|        if not sum(c):return 0,-10**9
+%|        i=next(j for j,v in enumerate(c) if v)
+%|        a=b=-10**9
+%|        for g in product(*(range(int(i==j),z+1) for j,z in enumerate(c))):
+%|            if sum(g)>l:continue
+%|            v=inside(g)
+%|            x,y=best(tuple(u-z for u,z in zip(c,g)))
+%|            a=max(a,v+x)
+%|            b=max(b,v+max(x-penalty(g),y))
+%|        return a,b
+%|    c=tuple(M.count(row) for row in types)
+%|    return inside(c)-best(c)[1]
+%|
+%|def mono(d,n,M):
+%|    # Search is only for positive witnesses. M now holds natural unit vectors.
+%|    r=min(3,3 if d==6 else (d+2)//3)
+%|    col=[]
+%|    zero=(0,)*d
+%|    C=M[:4]+M[-4:]
+%|    A={zero}
+%|    for j in range(r+1):
+%|        if j:A=set(tuple(map(sum,zip(a,b))) for a in A for b in C)
+%|        for a in A:
+%|            for p in range(n//d+1):
+%|                b=tuple(max(0,v+p) for v in a)
+%|                if sum(b)>n:break
+%|                if j and p and (n-sum(b))%d==0:return True
+%|                col.append((b,j>0,p>0))
+%|    for i,(a,k,u) in enumerate(col):
+%|        for b,l,v in col[i+1:]:
+%|            if (k or l) and (u or v):
+%|                h=sum(map(max,a,b))
+%|                if h<=n and (n-h)%d==0:return True
+%|    return False
+%|def mm(M):
+%|    return [tuple(z if i!=j else -sum(row) for j,z in enumerate(row)) for i,row in enumerate(M)]
+%|
+%|def star_excludes(M,n):
+%|    d=len(M)
+%|    if sorted(Counter(M).values())!=[1,d-1]: return False
+%|    K=max(max(row) for row in M)
+%|    return not (n>=d*K and n%K==0) and not any(
+%|        K*a+max(1,d-a)*t<=n<=K*a+d*t
+%|        for a in range(1,n//K+1) for t in range(1,K))
+%|
+%|def main():
+%|    rows=list(pairs0(599))
+%|    print("Initial triples (d,K,t):",len(rows),"largest d:",max(z[0] for z in rows))
+%|    a=list(small(rows))
+%|    print("Distance profiles with target:",len(a))
+%|    b=list(coarse(a))
+%|    print("After row and cost tests:",len(b))
+%|    gs=list(graphs(b))
+%|    print("Weighted graph records:",len(gs))
+%|    print("By degree:",sorted(Counter(g[0] for g in gs).items()))
+%|    counts=Counter()
+%|    for d,n,m,M in gs:
+%|        assert len(M)==d and all(len(row)==d for row in M)
+%|        assert all(M[i][i]==0 for i in range(d))
+%|        assert all(M[i][j]==M[j][i] and M[i][j]%m==0 for i in range(d) for j in range(d))
+%|        if star_excludes(M,n):
+%|            counts["star"]+=1
+%|        elif mono(d,n,mm(M)):
+%|            counts["construction"]+=1
+%|        elif n<cut(M):
+%|            counts["partition"]+=1
+%|        else:
+%|            print("Unresolved:",d,n,m,M)
+%|            counts["unresolved"]+=1
+%|    print("Final tests:",sorted(counts.items()))
+%|    assert not counts["unresolved"]
+%|    print("PASS: no missing degree survives")
+%|
+%|if __name__=="__main__":
+%|    main()
+\end{document}
